@@ -319,3 +319,7 @@ _ReSharper*/
 
 #text files
 *.txt
+
+# Local secrets and per-machine settings
+.env.*
+appsettings.*.local.json

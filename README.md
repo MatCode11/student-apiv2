@@ -83,9 +83,34 @@ This separation improves maintainability, testability, and scalability.
 
 ---
 
+##  Local Secrets
+
+Do not put real passwords or keys in `appsettings.json`. Store them with .NET user secrets,
+which keeps them outside the repository. Run these from the `FirstAPI` folder and replace
+each `<...>` placeholder:
+
+```bash
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=<host>;Database=<database>;User=<user>;Password=<password>;"
+```
+
+```bash
+dotnet user-secrets set "Jwt:Key" "<random-key-of-at-least-32-characters>"
+```
+
+You can generate a random JWT key with `openssl rand -base64 48`.
+
+User secrets are loaded only in the `Development` environment. Elsewhere, set the
+`ConnectionStrings__DefaultConnection` and `Jwt__Key` environment variables.
+
+`FirstAPI/appsettings.Development.json.example` shows the shape of the optional, untracked
+`appsettings.Development.json` file.
+
+---
+
 ##  Running the Project
 
-1. Configure your database connection in `appsettings.json`
+1. Set your database connection and JWT key (see [Local Secrets](#local-secrets))
 2. Apply migrations:
    ```bash
    dotnet ef database update
+   ```
