@@ -10,6 +10,7 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <!-- Optional: don't warn on missing XML comments -->
     <NoWarn>$(NoWarn);1591</NoWarn>
+    <UserSecretsId>12bc4d76-6ac6-4dff-aa85-01f527303b9b</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
